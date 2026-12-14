@@ -18,7 +18,7 @@
   <a href="README.md">English</a> | Français
 </p>
 
-Merlin Zen Tools (MZT) se connecte en lecture seule à Xen Orchestra et inventorie les pools XCP-ng qu’il gère : VMs, hôtes, stockage, réseaux, snapshots et sauvegardes. Le résultat est un classeur Excel de plus de 30 onglets, à filtrer, trier et partager. L’export est aussi possible en CSV ou en JSON.
+Merlin Zen Tools (MZT) se connecte en lecture seule à Xen Orchestra et inventorie les pools XCP-ng qu’il gère : VMs, hôtes, stockage, réseaux, snapshots et sauvegardes. Le résultat est un classeur Excel de plus de 30 onglets, à filtrer, trier et partager. L’export est aussi possible en CSV ou en JSON, avec un schéma d’architecture pour draw.io.
 
 Si vous connaissez RVTools pour VMware vSphere, MZT en reprend la philosophie : un outil Windows gratuit qui exporte l’inventaire complet de l’infrastructure dans Excel. MZT l’applique à XCP-ng, au travers de Xen Orchestra.
 
@@ -34,7 +34,7 @@ Si vous connaissez RVTools pour VMware vSphere, MZT en reprend la philosophie : 
 
 1. **Connectez Xen Orchestra.** Indiquez l’adresse de Xen Orchestra et un jeton d’accès créé dans Xen Orchestra. Le jeton est gardé dans le coffre de secrets du système (Gestionnaire d’informations d’identification sous Windows, Trousseau sur Mac), jamais dans un fichier.
 2. **Lancez l’inventaire.** MZT interroge l’API de Xen Orchestra en lecture seule. Rien n’est modifié.
-3. **Exportez.** En Excel, CSV ou JSON, depuis l’application ou en ligne de commande. Anonymisez l’export avant de le partager (noms, adresses IP, utilisateurs…).
+3. **Exportez.** En Excel, CSV ou JSON, depuis l’application ou en ligne de commande, avec un schéma d’architecture pour draw.io depuis l’application. Anonymisez l’export avant de le partager (noms, adresses IP, utilisateurs…).
 
 ## Le contenu du classeur
 
@@ -58,6 +58,21 @@ La première page résume l’infrastructure, et chaque problème apparaît en c
 - SR rempli à plus de 80 % (avertissement) ou 90 % (critique).
 - VM sans sauvegarde réussie depuis 7 jours (critique, ou avertissement si elle est arrêtée).
 - Guest tools absents, patchs manquants, ISO montés et haute disponibilité désactivée sur un pool de plusieurs hôtes.
+
+## Schéma d’architecture
+
+Depuis l’application, l’export peut ajouter un fichier `.drawio` qui dessine la plateforme telle que Xen Orchestra la décrit, sur des pages A3 paysage. Il s’ouvre dans [draw.io](https://www.drawio.com/) (diagrams.net), en ligne ou installé.
+
+![Page d’un hôte du schéma draw.io : cartes réseau reliées aux réseaux, stockage partagé et une carte par VM avec son système, ses adresses, sa sauvegarde et ses problèmes de santé](assets/mzt-drawio-host.png)
+
+*Une page d’hôte du schéma, avec des données fictives.*
+
+- **Vue d’ensemble :** le serveur Xen Orchestra, les sites, chaque pool avec ses hôtes, son stockage partagé, sa capacité N+1 et la HA, puis les dépôts et proxys de sauvegarde.
+- **Une page par pool :** les réseaux et leurs sous-réseaux, les hôtes dans leur baie avec leurs cartes réseau reliées aux réseaux, le stockage partagé et les VMs de chaque hôte.
+- **Une page par hôte :** modèle, CPU, mémoire, licence, GPU, cartes réseau et SR atteints, puis une carte par VM.
+- **Sauvegardes :** ce qui est sauvegardé, les tâches avec leur planification en clair, leur rétention et leur dernière exécution, et les dépôts où elles écrivent.
+
+Les calques se masquent, un clic mène d’une page à l’autre et le survol d’une forme affiche ses détails et ses problèmes de santé. Les étiquettes Xen Orchestra `site:<nom>` sur les pools et `baie:<nom>` (ou `rack:<nom>`) sur les hôtes deviennent des cadres.
 
 ## Prérequis
 
@@ -97,7 +112,7 @@ Sur Mac, comparez le résultat de `shasum -a 256` avec l’empreinte de la page 
 
 ## Ligne de commande
 
-`mzt` (`mzt.exe` sous Windows) fait la même collecte et les mêmes exports que l’application (Excel, CSV ou JSON), sans fenêtre : vous pouvez planifier vos inventaires, par exemple avec le Planificateur de tâches de Windows. Il sait aussi préparer et envoyer les audits.
+`mzt` (`mzt.exe` sous Windows) fait la même collecte que l’application et exporte en Excel, CSV ou JSON, sans fenêtre : vous pouvez planifier vos inventaires, par exemple avec le Planificateur de tâches de Windows. Il sait aussi préparer et envoyer les audits.
 
 ## Confidentialité
 
@@ -113,9 +128,11 @@ Avec une clé de licence fournie par Merlin Omnivision, MZT prépare un paquet a
 
 ## Signaler un bug ou proposer une amélioration
 
-Ouvrez une [issue](../../issues) dans ce dépôt.
+[Ouvrez un ticket](../../issues/new/choose) avec le formulaire **Bug** ou **Suggestion**. Consultez d’abord les [tickets existants](../../issues) : le vôtre y est peut-être déjà.
 
-Pour signaler une vulnérabilité, n’ouvrez pas d’issue publique : suivez les instructions du fichier [security.txt](https://mzt.merlin-omnivision.com/.well-known/security.txt).
+Les tickets sont publics : n’y mettez ni adresse de Xen Orchestra, ni nom de serveur ou de VM, ni adresse IP, ni jeton, ni clé de licence. Pour partager des données, utilisez l’export anonymisé de MZT. Sans compte GitHub, écrivez à contact@selceon.com.
+
+Pour signaler une vulnérabilité, n’ouvrez pas de ticket public : voir [SECURITY.md](SECURITY.md).
 
 ## Licence
 
