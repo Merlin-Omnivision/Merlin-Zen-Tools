@@ -72,8 +72,6 @@ From the app, the export can add a `.drawio` file that draws the platform as Xen
 - **One page per host:** model, CPU, memory, license, GPUs, network cards, and the SRs it reaches, then one card per VM.
 - **Backups:** what is backed up, the jobs with their schedules in plain words, their retention and last run, and the repositories they write to.
 
-Layers can be hidden, a click goes from page to page, and hovering over a shape shows its details and health problems. Xen Orchestra tags `site:<name>` on pools and `rack:<name>` on hosts become frames.
-
 ## Requirements
 
 - Windows 10 or 11, 64-bit (x64), or macOS 13 or later on an Apple silicon Mac (no version for Intel-based Macs). No administrator rights needed.
