@@ -72,8 +72,6 @@ Depuis l’application, l’export peut ajouter un fichier `.drawio` qui dessine
 - **Une page par hôte :** modèle, CPU, mémoire, licence, GPU, cartes réseau et SR atteints, puis une carte par VM.
 - **Sauvegardes :** ce qui est sauvegardé, les tâches avec leur planification en clair, leur rétention et leur dernière exécution, et les dépôts où elles écrivent.
 
-Les calques se masquent, un clic mène d’une page à l’autre et le survol d’une forme affiche ses détails et ses problèmes de santé. Les étiquettes Xen Orchestra `site:<nom>` sur les pools et `baie:<nom>` (ou `rack:<nom>`) sur les hôtes deviennent des cadres.
-
 ## Prérequis
 
 - Windows 10 ou 11, 64 bits (x64), ou macOS 13 ou plus récent sur un Mac à puce Apple (pas de version pour les Mac à processeur Intel). Aucun droit d’administrateur nécessaire.
