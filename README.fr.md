@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue" alt="Licence : Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/plateforme-Windows%20x64-0078D6" alt="Plateforme : Windows x64">
+  <img src="https://img.shields.io/badge/plateforme-Windows%20x64%20%7C%20macOS-0078D6" alt="Plateforme : Windows x64, macOS">
   <img src="https://img.shields.io/badge/Xen%20Orchestra-lecture%20seule-2e7d32" alt="Xen Orchestra : lecture seule">
 </p>
 
@@ -23,7 +23,7 @@ Merlin Zen Tools (MZT) se connecte en lecture seule à Xen Orchestra et inventor
 Si vous connaissez RVTools pour VMware vSphere, MZT en reprend la philosophie : un outil Windows gratuit qui exporte l’inventaire complet de l’infrastructure dans Excel. MZT l’applique à XCP-ng, au travers de Xen Orchestra.
 
 - Gratuit et open source, sous licence Apache 2.0. Sans compte ni limite de durée, entreprises comprises.
-- Fonctionne sous Windows 10, 11 et Windows Server 2019 ou plus récent (x64). Rien à installer, aucun droit d’administrateur.
+- Fonctionne sous Windows 10 ou 11 (x64) et sur les Mac à puce Apple sous macOS 13 ou plus récent. Rien à installer, aucun droit d’administrateur.
 - Lecture seule : MZT ne modifie rien, ni dans Xen Orchestra ni dans vos pools.
 
 ## Comment ça marche
@@ -32,7 +32,7 @@ Si vous connaissez RVTools pour VMware vSphere, MZT en reprend la philosophie : 
 
 [Voir MZT en 30 secondes](https://mzt.merlin-omnivision.com/Merlin-ZEN-Tools-30s.mp4) : de la demande d’inventaire au classeur Excel.
 
-1. **Connectez Xen Orchestra.** Indiquez l’adresse de Xen Orchestra et le jeton d’accès d’un utilisateur en lecture seule. Le jeton est gardé dans le Gestionnaire d’identifiants de Windows.
+1. **Connectez Xen Orchestra.** Indiquez l’adresse de Xen Orchestra et un jeton d’accès créé dans Xen Orchestra. Le jeton est gardé dans le coffre de secrets du système (Gestionnaire d’informations d’identification sous Windows, Trousseau sur Mac), jamais dans un fichier.
 2. **Lancez l’inventaire.** MZT interroge l’API de Xen Orchestra en lecture seule. Rien n’est modifié.
 3. **Exportez.** En Excel, CSV ou JSON, depuis l’application ou en ligne de commande. Anonymisez l’export avant de le partager (noms, adresses IP, utilisateurs…).
 
@@ -61,25 +61,29 @@ La première page résume l’infrastructure, et chaque problème apparaît en c
 
 ## Prérequis
 
-- Windows 10 ou 11, ou Windows Server 2019 ou plus récent, x64. Aucun droit d’administrateur nécessaire.
-- Xen Orchestra : la dernière version ou l’une des deux précédentes. MZT se connecte uniquement à Xen Orchestra, jamais directement à vos hôtes XCP-ng.
-- Un utilisateur Xen Orchestra en lecture seule et son jeton d’accès. MZT voit les objets auxquels cet utilisateur a accès.
+- Windows 10 ou 11, 64 bits (x64), ou macOS 13 ou plus récent sur un Mac à puce Apple (pas de version pour les Mac à processeur Intel). Aucun droit d’administrateur nécessaire.
+- Xen Orchestra 6.9 ou plus récent (xo-server 5.211.0 et plus). MZT se connecte uniquement à Xen Orchestra, jamais directement à vos hôtes XCP-ng.
+- Un jeton d’accès Xen Orchestra. MZT voit les objets auxquels le compte du jeton a accès : pour un inventaire complet, utilisez un compte administrateur. MZT ne fait que lire ; créez un jeton réservé à MZT, avec une date d’expiration.
 - Un accès HTTPS (port 443) du poste vers Xen Orchestra. Un certificat autosigné est accepté une fois son empreinte vérifiée.
 
 ## Téléchargement
 
-Les versions officielles sont publiées sur le [site de Merlin Zen Tools](https://mzt.merlin-omnivision.com/fr/telechargement). Remplissez le court formulaire de la page de téléchargement : le lien de téléchargement vous est envoyé par e-mail. Chaque version comprend deux fichiers :
+Les versions officielles sont publiées sur le [site de Merlin Zen Tools](https://mzt.merlin-omnivision.com/fr/telechargement). Remplissez le court formulaire de la page de téléchargement : le lien de téléchargement vous est envoyé par e-mail. Chaque version comprend l’application et la version en ligne de commande :
 
 | Fichier | Rôle |
 | --- | --- |
-| `MerlinZenTools.exe` | L’application. |
-| `mzt.exe` | La version en ligne de commande. |
+| `MerlinZenTools.exe` | L’application pour Windows. |
+| `mzt.exe` | La version en ligne de commande pour Windows. |
+| `Merlin Zen Tools.app` | L’application pour Mac. |
+| `mzt` | La version en ligne de commande pour Mac. |
 
-Une version macOS est en préparation.
+Apple n’a pas notarié l’application Mac : au premier lancement, autorisez-la dans Réglages Système, Confidentialité et sécurité, avec le bouton « Ouvrir quand même ».
+
+Le [guide utilisateur](https://mzt.merlin-omnivision.com/guides/mzt-guide-utilisateur.pdf) (PDF) décrit l’installation, la connexion à Xen Orchestra, les exports, l’option Audit, la ligne de commande et le dépannage.
 
 ### Vérifier le fichier téléchargé
 
-Chaque fichier est signé avec Authenticode (éditeur : Selceon), et son empreinte SHA-256 est publiée sur la page de téléchargement. Dans PowerShell :
+L’empreinte SHA-256 de chaque fichier est publiée sur la page de téléchargement, et les fichiers Windows sont signés avec Authenticode (éditeur : Selceon). Dans PowerShell :
 
 ```powershell
 # Comparez avec l’empreinte SHA-256 de la page de téléchargement : True signifie que le fichier est intact.
@@ -89,21 +93,23 @@ Chaque fichier est signé avec Authenticode (éditeur : Selceon), et son emprein
 Get-AuthenticodeSignature .\MerlinZenTools.exe | Format-List Status, SignerCertificate
 ```
 
+Sur Mac, comparez le résultat de `shasum -a 256` avec l’empreinte de la page de téléchargement.
+
 ## Ligne de commande
 
-`mzt.exe` produit les mêmes exports que l’application (Excel, CSV ou JSON) : vous pouvez planifier vos inventaires avec le Planificateur de tâches de Windows.
+`mzt` (`mzt.exe` sous Windows) fait la même collecte et les mêmes exports que l’application (Excel, CSV ou JSON), sans fenêtre : vous pouvez planifier vos inventaires, par exemple avec le Planificateur de tâches de Windows. Il sait aussi préparer et envoyer les audits.
 
 ## Confidentialité
 
 - **Exécution locale.** L’inventaire est calculé et enregistré sur votre poste.
-- **Aucune télémétrie.** Votre inventaire ne quitte votre poste que si vous l’envoyez vous-même.
-- **Recherche de mises à jour.** Une fois par jour, MZT vérifie s’il existe une nouvelle version et ne transmet que son numéro de version. Cette vérification peut être désactivée.
+- **Aucune télémétrie.** MZT ne parle qu’à votre Xen Orchestra : ni statistiques d’usage, ni compte, ni recherche de mises à jour.
+- **Audit, seulement si vous le lancez.** MZT envoie à Merlin Omnivision un paquet anonymisé, seulement quand vous cliquez sur Envoyer. La table qui redonne les vrais noms ne quitte jamais votre poste.
 
 ## Merlin Omnivision et l’option Audit
 
 MZT fonctionne seul. Avec [Merlin Omnivision](https://www.merlin-omnivision.fr/), vos exports alimentent l’audit d’infrastructure virtualisée et Migration Advisor, pour suivre votre parc dans la durée.
 
-Depuis MZT, le bouton Audit envoie votre inventaire à Merlin Omnivision, seulement si vous le décidez. Un expert l’analyse et vous remet un rapport priorisé : risques, sauvegardes, capacité, mises à jour, recommandations. L’option Audit est payante ; MZT reste gratuit.
+Avec une clé de licence fournie par Merlin Omnivision, MZT prépare un paquet anonymisé de votre inventaire et l’envoie, seulement quand vous cliquez sur Envoyer ; sans accès à Internet, vous déposez vous-même le paquet sur le site de Merlin Omnivision. Le rapport revient dans MZT, qui y remet vos vrais noms. Il couvre l’état des lieux de la plateforme, les bonnes pratiques, la posture de sécurité, les dernières informations de Vates pour vos versions et des recommandations. L’option Audit est payante ; MZT reste gratuit.
 
 ## Signaler un bug ou proposer une amélioration
 
