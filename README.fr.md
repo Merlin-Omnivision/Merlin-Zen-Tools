@@ -5,7 +5,7 @@
 <h1 align="center">Merlin Zen Tools</h1>
 
 <p align="center">
-  L’inventaire complet de votre infrastructure XCP-ng, en quelques minutes.
+  L’inventaire complet de votre infrastructure XCP-ng, en quelques minutes
 </p>
 
 <p align="center">
@@ -27,6 +27,10 @@ Si vous connaissez RVTools pour VMware vSphere, MZT en reprend la philosophie : 
 - Lecture seule : MZT ne modifie rien, ni dans Xen Orchestra ni dans vos pools.
 
 ## Comment ça marche
+
+[![MZT en 30 secondes](assets/mzt-30s.jpg)](https://mzt.merlin-omnivision.com/Merlin-ZEN-Tools-30s.mp4)
+
+[Voir MZT en 30 secondes](https://mzt.merlin-omnivision.com/Merlin-ZEN-Tools-30s.mp4) : de la demande d’inventaire au classeur Excel.
 
 1. **Connectez Xen Orchestra.** Indiquez l’adresse de Xen Orchestra et le jeton d’accès d’un utilisateur en lecture seule. Le jeton est gardé dans le Gestionnaire d’identifiants de Windows.
 2. **Lancez l’inventaire.** MZT interroge l’API de Xen Orchestra en lecture seule. Rien n’est modifié.
@@ -64,7 +68,7 @@ La première page résume l’infrastructure, et chaque problème apparaît en c
 
 ## Téléchargement
 
-Les versions officielles sont publiées sur le [site de Merlin Zen Tools](https://mzt.merlin-omnivision.fr/fr/telechargement). Remplissez le court formulaire de la page de téléchargement : le lien de téléchargement vous est envoyé par e-mail. Chaque version comprend deux fichiers :
+Les versions officielles sont publiées sur le [site de Merlin Zen Tools](https://mzt.merlin-omnivision.com/fr/telechargement). Remplissez le court formulaire de la page de téléchargement : le lien de téléchargement vous est envoyé par e-mail. Chaque version comprend deux fichiers :
 
 | Fichier | Rôle |
 | --- | --- |
@@ -105,7 +109,7 @@ Depuis MZT, le bouton Audit envoie votre inventaire à Merlin Omnivision, seulem
 
 Ouvrez une [issue](../../issues) dans ce dépôt.
 
-Pour signaler une vulnérabilité, n’ouvrez pas d’issue publique : suivez les instructions du fichier [security.txt](https://mzt.merlin-omnivision.fr/.well-known/security.txt).
+Pour signaler une vulnérabilité, n’ouvrez pas d’issue publique : suivez les instructions du fichier [security.txt](https://mzt.merlin-omnivision.com/.well-known/security.txt).
 
 ## Licence
 
