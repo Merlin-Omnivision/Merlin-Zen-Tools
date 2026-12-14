@@ -5,7 +5,7 @@
 <h1 align="center">Merlin Zen Tools</h1>
 
 <p align="center">
-  A complete inventory of your XCP-ng infrastructure, in minutes.
+  A complete inventory of your XCP-ng infrastructure, in minutes
 </p>
 
 <p align="center">
@@ -27,6 +27,10 @@ If you know RVTools for VMware vSphere, MZT follows the same philosophy: a free 
 - Read-only: MZT never changes anything in Xen Orchestra or in your pools.
 
 ## How it works
+
+[![MZT in 30 seconds](assets/mzt-30s.jpg)](https://mzt.merlin-omnivision.com/Merlin-ZEN-Tools-30s.mp4)
+
+[Watch MZT in 30 seconds](https://mzt.merlin-omnivision.com/Merlin-ZEN-Tools-30s.mp4): from an inventory request to an Excel workbook.
 
 1. **Connect Xen Orchestra.** Enter your Xen Orchestra address and the access token of a read-only user. The token is kept in Windows Credential Manager.
 2. **Run the inventory.** MZT queries the Xen Orchestra API read-only. Nothing is changed.
@@ -64,7 +68,7 @@ The first page sums up the infrastructure, and every problem is highlighted in c
 
 ## Download
 
-Official builds are published on the [Merlin Zen Tools website](https://mzt.merlin-omnivision.fr/en/download). Fill in the short form on the download page and the download link is sent to you by e-mail. Each release has two files:
+Official builds are published on the [Merlin Zen Tools website](https://mzt.merlin-omnivision.com/en/download). Fill in the short form on the download page and the download link is sent to you by e-mail. Each release has two files:
 
 | File | What it is |
 | --- | --- |
@@ -105,7 +109,7 @@ From MZT, the Audit button sends your inventory to Merlin Omnivision, only if yo
 
 Open an [issue](../../issues) in this repository.
 
-To report a security vulnerability, don't open a public issue: follow the instructions in [security.txt](https://mzt.merlin-omnivision.fr/.well-known/security.txt).
+To report a security vulnerability, don't open a public issue: follow the instructions in [security.txt](https://mzt.merlin-omnivision.com/.well-known/security.txt).
 
 ## License
 
