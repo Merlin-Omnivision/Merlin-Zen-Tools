@@ -18,7 +18,7 @@
   English | <a href="README.fr.md">Français</a>
 </p>
 
-Merlin Zen Tools (MZT) connects read-only to Xen Orchestra and inventories the XCP-ng pools it manages: VMs, hosts, storage, networks, snapshots, and backups. The result is an Excel workbook of more than 30 sheets, ready to filter, sort, and share. You can also export to CSV or JSON.
+Merlin Zen Tools (MZT) connects read-only to Xen Orchestra and inventories the XCP-ng pools it manages: VMs, hosts, storage, networks, snapshots, and backups. The result is an Excel workbook of more than 30 sheets, ready to filter, sort, and share. You can also export to CSV or JSON, and draw the platform in an architecture diagram for draw.io.
 
 If you know RVTools for VMware vSphere, MZT follows the same philosophy: a free Windows tool that exports a complete inventory of your infrastructure to Excel. MZT brings it to XCP-ng, through Xen Orchestra.
 
@@ -34,7 +34,7 @@ If you know RVTools for VMware vSphere, MZT follows the same philosophy: a free 
 
 1. **Connect Xen Orchestra.** Enter your Xen Orchestra address and an access token created in Xen Orchestra. The token is kept in the system’s secret store (Credential Manager on Windows, Keychain on Mac), never in a file.
 2. **Run the inventory.** MZT queries the Xen Orchestra API read-only. Nothing is changed.
-3. **Export.** To Excel, CSV, or JSON, from the app or the command line. Anonymize the export before you share it (names, IP addresses, users…).
+3. **Export.** To Excel, CSV, or JSON, from the app or the command line, with an architecture diagram for draw.io from the app. Anonymize the export before you share it (names, IP addresses, users…).
 
 ## What's in the workbook
 
@@ -58,6 +58,21 @@ The first page sums up the infrastructure, and every problem is highlighted in c
 - SR more than 80% full (warning) or 90% full (critical).
 - VM with no successful backup in 7 days (critical, or warning if it's halted).
 - Missing guest tools, missing patches, mounted ISOs, and HA disabled on a multi-host pool.
+
+## Architecture diagram
+
+From the app, the export can add a `.drawio` file that draws the platform as Xen Orchestra describes it, on A3 landscape pages. It opens in [draw.io](https://www.drawio.com/) (diagrams.net), online or installed.
+
+![A host page of the draw.io diagram: network cards wired to the networks, shared storage, and one card per VM with its system, addresses, backup, and health problems](assets/mzt-drawio-host.png)
+
+*A host page of the diagram, with fictitious data.*
+
+- **Overview:** the Xen Orchestra server, the sites, each pool with its hosts, shared storage, N+1 capacity, and HA, then the backup repositories and proxies.
+- **One page per pool:** the networks and their subnets, the hosts in their rack with their network cards wired to the networks, the shared storage, and the VMs of each host.
+- **One page per host:** model, CPU, memory, license, GPUs, network cards, and the SRs it reaches, then one card per VM.
+- **Backups:** what is backed up, the jobs with their schedules in plain words, their retention and last run, and the repositories they write to.
+
+Layers can be hidden, a click goes from page to page, and hovering over a shape shows its details and health problems. Xen Orchestra tags `site:<name>` on pools and `rack:<name>` on hosts become frames.
 
 ## Requirements
 
@@ -97,7 +112,7 @@ On a Mac, compare the output of `shasum -a 256` with the checksum on the downloa
 
 ## Command line
 
-`mzt` (`mzt.exe` on Windows) runs the same collection and exports as the app (Excel, CSV, or JSON), without a window, so you can schedule inventories, for example with Windows Task Scheduler. It can also prepare and send audits.
+`mzt` (`mzt.exe` on Windows) runs the same collection as the app and exports to Excel, CSV, or JSON, without a window, so you can schedule inventories, for example with Windows Task Scheduler. It can also prepare and send audits.
 
 ## Privacy
 
@@ -113,9 +128,11 @@ With a license key from Merlin Omnivision, MZT prepares an anonymized package of
 
 ## Report a bug or suggest a feature
 
-Open an [issue](../../issues) in this repository.
+[Open an issue](../../issues/new/choose) with the **Bug** or **Suggestion** form. Check the [existing issues](../../issues) first: yours may already be there.
 
-To report a security vulnerability, don't open a public issue: follow the instructions in [security.txt](https://mzt.merlin-omnivision.com/.well-known/security.txt).
+Issues are public: don't include your Xen Orchestra address, server or VM names, IP addresses, tokens, or license keys. To share data, use MZT's anonymized export. No GitHub account? Write to contact@selceon.com.
+
+To report a security vulnerability, don't open a public issue: see [SECURITY.md](SECURITY.md).
 
 ## License
 
